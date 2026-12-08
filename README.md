@@ -11,11 +11,15 @@ Windows configuration tool for XGUNNER light guns: button remapping, screen cali
 | Folder | Description |
 |--------|-------------|
 | `dist/` | Windows GUI app `XgunnerGUI.exe` (double-click to run; no Python required) |
-| `gun/` | Light gun firmware UF2 files (P1–P4, players 1–4) |
-| `Receiver/` | Receiver firmware UF2 files (P1–P4) |
+| `gun/` | Light gun firmware UF2 files for the **standard** Xgunner (P1–P4, players 1–4) |
+| `Receiver/` | Receiver firmware UF2 files for the **standard** Xgunner (P1–P4) |
+| `XgunnerPro_RP2040/` | **Xgunner-Pro** firmware: `gun/P1–P4.uf2` and `Receiver/P1–P4.uf2` |
+| `XgunnerPro/` | **Xgunner-MAX** firmware: `gun/P1–P4.uf2`, and `Receiver/P1–P4.bin` (installed through the GUI only, not by drag-and-drop) |
 | `flash_nuke/` | `flash_nuke.uf2` — drag onto BOOT drive to erase the **entire** flash chip before reflashing (auto-detects flash size via JEDEC ID, so EEPROM/LittleFS partitions at the end of >2MB chips are wiped too; takes a few seconds up to ~1 min, then the BOOT drive reappears). Source in `flash_nuke/src/` |
 
-**Firmware update:** Hold the device **Upgrade** button → plug in USB → release the button to enter BOOT drive → drag the matching UF2 from `gun/` or `Receiver/` onto the drive letter.
+**Firmware update:** Use **Firmware Upgrade** in the GUI — it detects which of the three hardware versions is connected and picks the matching firmware. The three versions are **not** interchangeable; a gun flashed with the wrong version will not work until the right one is flashed again.
+
+Manual update (UF2 only): Hold the device **Upgrade** button → plug in USB → release the button to enter BOOT drive → drag the matching UF2 for your hardware version onto the drive letter.
 
 ---
 
@@ -32,7 +36,7 @@ Windows configuration tool for XGUNNER light guns: button remapping, screen cali
 ### Button mapping (remap)
 
 1. Plug in the receiver and power on the light gun.
-2. Choose a mapping for each button below (keyboard keys, arrows, ESC/Enter/Space, etc.). Left mouse is fixed to the trigger and cannot be changed.
+2. On the gun diagram, click the drop-down box next to each button name and choose its mapping (keyboard keys, arrows, ESC/Enter/Space, etc.). Left mouse is fixed to the trigger and cannot be changed.
 3. Click **Start Assign**: the app handshakes with the gun, writes the mapping, and reboots the device on success.
 4. If assignment fails, power-cycle the gun and receiver and try again.
 5. **Highlight**: highlights the mapped button on the gun diagram for reference.
