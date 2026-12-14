@@ -1,4 +1,5 @@
-# 仅上传 dist(XgunnerGUI.exe) / gun / Receiver / XgunnerPro_RP2040 / XgunnerPro / flash_nuke
+# 仅上传 dist(XgunnerGUI.exe) / gun / Receiver / XgunnerPro_RP2040 / flash_nuke
+# （未发布的硬件固件目录不要写进 ! 白名单，避免推到公开仓库）
 *
 !dist/
 !dist/XgunnerGUI.exe
@@ -8,8 +9,6 @@
 !Receiver/**
 !XgunnerPro_RP2040/
 !XgunnerPro_RP2040/**
-!XgunnerPro/
-!XgunnerPro/**
 !flash_nuke/
 !flash_nuke/**
 !README.md

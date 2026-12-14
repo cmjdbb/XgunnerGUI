@@ -14,10 +14,9 @@ Windows configuration tool for XGUNNER light guns: button remapping, screen cali
 | `gun/` | Light gun firmware UF2 files for the **standard** Xgunner (P1–P4, players 1–4) |
 | `Receiver/` | Receiver firmware UF2 files for the **standard** Xgunner (P1–P4) |
 | `XgunnerPro_RP2040/` | **Xgunner-Pro** firmware: `gun/P1–P4.uf2` and `Receiver/P1–P4.uf2` |
-| `XgunnerPro/` | **Xgunner-MAX** firmware: `gun/P1–P4.uf2`, and `Receiver/P1–P4.bin` (installed through the GUI only, not by drag-and-drop) |
 | `flash_nuke/` | `flash_nuke.uf2` — drag onto BOOT drive to erase the **entire** flash chip before reflashing (auto-detects flash size via JEDEC ID, so EEPROM/LittleFS partitions at the end of >2MB chips are wiped too; takes a few seconds up to ~1 min, then the BOOT drive reappears). Source in `flash_nuke/src/` |
 
-**Firmware update:** Use **Firmware Upgrade** in the GUI — it detects which of the three hardware versions is connected and picks the matching firmware. The three versions are **not** interchangeable; a gun flashed with the wrong version will not work until the right one is flashed again.
+**Firmware update:** Use **Firmware Upgrade** in the GUI — it detects whether the connected device is the standard Xgunner or Xgunner-Pro and picks the matching firmware. The two versions are **not** interchangeable; a gun flashed with the wrong version will not work until the right one is flashed again.
 
 Manual update (UF2 only): Hold the device **Upgrade** button → plug in USB → release the button to enter BOOT drive → drag the matching UF2 for your hardware version onto the drive letter.
 
