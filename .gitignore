@@ -12,7 +12,5 @@
 !XgunnerPro/**
 !flash_nuke/
 !flash_nuke/**
-flash_nuke/src/
-flash_nuke/src/**
 !README.md
 !.gitignore
